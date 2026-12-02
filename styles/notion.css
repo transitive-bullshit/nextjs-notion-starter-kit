@@ -138,7 +138,7 @@
 }
 
 .notion-hr {
-  margin: 2em 0;
+  margin: 1em 0;
 }
 
 @media only screen and (max-width: 920px) {
@@ -402,4 +402,9 @@
 
 .notion-equation.notion-equation-block {
   align-items: center;
+}
+
+.notion-block-eba6bf66f2494d3fba828c51676ff2d6 .notion-page-link {
+  justify-content: center;
+  padding: 2em;
 }
