@@ -8,7 +8,7 @@ import { createPageMetadata } from '@/lib/page-metadata'
 
 interface DynamicPageProps {
   params: Promise<{
-    pageId: string
+    pageId: string[]
   }>
 }
 
@@ -28,7 +28,7 @@ export async function generateStaticParams() {
     ])
   ]
 
-  return pageIds.map((pageId) => ({ pageId }))
+  return pageIds.map((pageId) => ({ pageId: pageId.split('/') }))
 }
 
 export async function generateMetadata({
@@ -36,12 +36,12 @@ export async function generateMetadata({
 }: DynamicPageProps): Promise<Metadata> {
   const { pageId } = await params
 
-  return createPageMetadata(await getPageData(pageId))
+  return createPageMetadata(await getPageData(pageId.join('/')))
 }
 
 export default async function DynamicPage({ params }: DynamicPageProps) {
   const { pageId } = await params
-  const pageProps = await getPageData(pageId)
+  const pageProps = await getPageData(pageId.join('/'))
 
   return <NotionPageRoute pageProps={pageProps} />
 }
