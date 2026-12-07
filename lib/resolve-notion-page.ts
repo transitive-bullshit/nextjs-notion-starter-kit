@@ -8,10 +8,22 @@ import { db } from './db'
 import { getSiteMap } from './get-site-map'
 import { getPage } from './notion'
 
+function decodePageId(pageId: string): string {
+  try {
+    return decodeURIComponent(pageId)
+  } catch {
+    return pageId
+  }
+}
+
 export async function resolveNotionPage(
   domain: string,
   rawPageId?: string
 ): Promise<PageProps> {
+  if (rawPageId) {
+    rawPageId = decodePageId(rawPageId)
+  }
+
   let pageId: string | undefined
   let recordMap: ExtendedRecordMap
 
